@@ -1,0 +1,127 @@
+.dropdownMenu {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 300px;
+    height: 100%;
+    background-color: color-mix(in srgb, var(--card) 80%, transparent);
+    -webkit-backdrop-filter: blur(10px);
+    backdrop-filter: blur(10px);
+    border-right: 1px solid var(--border);
+    box-shadow: 0 8px 30px rgba(0, 0, 0, 0.1);
+    z-index: 1000;
+    display: flex;
+    flex-direction: column;
+    padding: 20px;
+    animation: slideIn 0.3s ease-out;
+}
+
+@keyframes slideIn {
+    from {
+        transform: translateX(-100%);
+    }
+
+    to {
+        transform: translateX(0);
+    }
+}
+
+.dropdownHeader {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+}
+
+.dropdownTitle {
+    font-size: 1.4em;
+    font-weight: bold;
+}
+
+.dropdownMenu nav {
+    margin-top: 20px;
+}
+
+.dropdownMenu nav ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.dropdownMenu nav li {
+    margin-bottom: 8px;
+    /* Add spacing between menu items */
+}
+
+.themeSwitcher {
+    margin-top: auto;
+    padding-top: 20px;
+    border-top: 1px solid var(--border);
+}
+
+.themeSwitcherTitle {
+    font-size: 1.1em;
+    font-weight: 500;
+    margin-bottom: 10px;
+}
+
+.themeButtons {
+    display: flex;
+    gap: 10px;
+    background-color: var(--background);
+    padding: 5px;
+    border-radius: var(--radius);
+}
+
+.themeButtons button {
+    flex-grow: 1;
+    background: none;
+    border: none;
+    color: var(--foreground);
+    cursor: pointer;
+    padding: 8px;
+    border-radius: var(--radius);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.themeButtons button:hover {
+    background-color: var(--accent);
+}
+
+.activeTheme {
+    background-color: var(--primary) !important;
+    color: var(--primary-foreground) !important;
+}
+
+.navLink:hover {
+    background-color: rgba(31, 111, 235, 0.1);
+    color: var(--color-electric-blue);
+}
+
+.activeLink {
+    background-color: rgba(31, 111, 235, 0.1);
+    color: var(--color-electric-blue);
+    border-left: 3px solid var(--color-electric-blue);
+}
+
+.sectionTitle {
+    padding: 10px 15px;
+    font-size: 0.8rem;
+    text-transform: uppercase;
+    color: var(--text-secondary);
+    font-weight: 600;
+    letter-spacing: 0.05em;
+}
+
+.divider {
+    height: 1px;
+    background-color: var(--border-subtle);
+    margin: 10px 0;
+}
+
+.nav {
+    flex: 1;
+    overflow-y: auto;
+}

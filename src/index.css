@@ -1,0 +1,161 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;700&display=swap');
+
+:root {
+  /* Base Colors (Light Mode - Default but can be overridden) */
+  --background: #ffffff;
+  --foreground: #020817;
+  --card: #ffffff;
+  --card-foreground: #020817;
+  --popover: #ffffff;
+  --popover-foreground: #020817;
+  --primary: #18181b;
+  --primary-foreground: #fafafa;
+  --secondary: #f4f4f5;
+  --secondary-foreground: #18181b;
+  --muted: #f4f4f5;
+  --muted-foreground: #71717a;
+  --accent: #f4f4f5;
+  --accent-foreground: #18181b;
+  --destructive: #ef4444;
+  --destructive-foreground: #fafafa;
+  --border: #e4e4e7;
+  --input: #e4e4e7;
+  --ring: #020817;
+  --radius: 0.5rem;
+
+  /* Identity Palette */
+  --color-electric-blue: #1F6FEB;
+  --color-soft-cyan: #A5E4F5;
+  --color-navy: #0D1B2A;
+  --color-navy-deep: #050b14;
+  --color-technical-gray: #E5E5E5;
+  --color-dark-gray: #202020;
+
+  /* Semantic Variables (Light Mode Fallbacks) */
+  --bg-page: #ffffff;
+  --bg-card: #ffffff;
+  --bg-input: #f4f4f5;
+  --text-primary: #020817;
+  --text-secondary: #71717a;
+  --border-subtle: #e4e4e7;
+}
+
+.dark {
+  /* Base Colors (Dark Mode) */
+  --background: var(--color-navy);
+  /* Navy */
+  --foreground: #FFFFFF;
+  --card: #162438;
+  /* Lighter Navy for cards */
+  --card-foreground: #FFFFFF;
+  --popover: var(--color-navy);
+  --popover-foreground: #FFFFFF;
+  --primary: var(--color-electric-blue);
+  /* Electric Blue */
+  --primary-foreground: #FFFFFF;
+  --secondary: var(--color-dark-gray);
+  /* Dark Grey */
+  --secondary-foreground: #FFFFFF;
+  --muted: var(--color-dark-gray);
+  --muted-foreground: var(--color-soft-cyan);
+  /* Cyan Suave for muted text/accents */
+  --accent: var(--color-soft-cyan);
+  /* Cyan Suave */
+  --accent-foreground: var(--color-navy);
+  --destructive: #ef4444;
+  --destructive-foreground: #FFFFFF;
+  --border: var(--color-electric-blue);
+  /* Electric Blue for borders */
+  --input: #162438;
+  --ring: var(--color-soft-cyan);
+
+  /* Semantic Variables (Dark Mode Implementation) */
+  --bg-page: var(--color-navy);
+  --bg-card: #162438;
+  --bg-input: #121d2b;
+  --text-primary: #FFFFFF;
+  --text-secondary: var(--color-technical-gray);
+  /* Cinza Técnico */
+  --success: #6EFFA3;
+  --border-subtle: rgba(31, 111, 235, 0.3);
+  /* Electric Blue with opacity */
+}
+
+body {
+  margin: 0;
+  background-color: var(--bg-page);
+  color: var(--text-primary);
+  font-family: 'Inter', sans-serif;
+  line-height: 1.5;
+  font-weight: 400;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+a {
+  font-weight: 500;
+  color: var(--primary);
+  text-decoration: inherit;
+  transition: color 0.2s ease;
+}
+
+a:hover {
+  color: var(--accent);
+}
+
+button {
+  border-radius: var(--radius);
+  border: 1px solid transparent;
+  padding: 0.6em 1.2em;
+  font-size: 1em;
+  font-weight: 500;
+  font-family: inherit;
+  background-color: var(--primary);
+  color: var(--primary-foreground);
+  cursor: pointer;
+  transition: all 0.2s ease-in-out;
+}
+
+button:hover {
+  border-color: var(--ring);
+}
+
+button:focus,
+button:focus-visible {
+  outline: 2px solid var(--primary);
+  outline-offset: 2px;
+}
+
+button:active {
+  transform: scale(0.98);
+}
+
+.button-primary {
+  background-color: var(--accent);
+  color: var(--primary-foreground);
+  border: 1px solid var(--accent);
+}
+
+.button-primary:hover {
+  box-shadow: 0 0 15px rgba(142, 68, 255, 0.5);
+  /* Glow effect */
+  border-color: var(--accent);
+}
+
+.button-secondary {
+  background-color: transparent;
+  border: 1px solid var(--text-secondary);
+  color: var(--text-secondary);
+}
+
+.button-secondary:hover {
+  border-color: var(--primary);
+  color: var(--primary);
+}
+
+code,
+pre {
+  font-family: 'JetBrains Mono', monospace;
+}

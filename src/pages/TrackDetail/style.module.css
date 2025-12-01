@@ -1,0 +1,208 @@
+.container {
+    padding: 20px;
+    max-width: 800px;
+    margin: 0 auto;
+}
+
+.navHeader {
+    margin-bottom: 20px;
+}
+
+.backButton {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    color: var(--text-primary);
+    text-decoration: none;
+    font-weight: 500;
+    transition: color 0.2s;
+}
+
+.backButton:hover {
+    color: var(--primary);
+}
+
+.breadcrumbs {
+    margin-bottom: 20px;
+    color: var(--text-secondary);
+    font-size: 0.9rem;
+}
+
+.breadcrumbs a {
+    color: var(--text-secondary);
+    text-decoration: none;
+}
+
+.breadcrumbs a:hover {
+    color: var(--primary);
+}
+
+.header {
+    margin-bottom: 40px;
+    text-align: center;
+}
+
+.header h1 {
+    font-size: 2.5rem;
+    color: var(--text-primary);
+    margin-bottom: 10px;
+}
+
+.header p {
+    color: var(--text-secondary);
+    font-size: 1.2rem;
+    margin-bottom: 30px;
+}
+
+.ctaButton {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    background-color: var(--accent);
+    color: #fff;
+    padding: 12px 24px;
+    border-radius: var(--radius);
+    text-decoration: none;
+    font-weight: 600;
+    transition: all 0.2s ease;
+    box-shadow: 0 0 15px rgba(142, 68, 255, 0.3);
+}
+
+.ctaButton:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 0 20px rgba(142, 68, 255, 0.5);
+}
+
+.completedMessage {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    color: var(--success);
+    font-weight: 600;
+    font-size: 1.2rem;
+    padding: 10px 20px;
+    background-color: rgba(76, 175, 80, 0.1);
+    border-radius: var(--radius);
+    border: 1px solid var(--success);
+}
+
+.timeline {
+    position: relative;
+    padding-left: 20px;
+}
+
+.timelineItem {
+    display: flex;
+    align-items: flex-start; /* <- volta o alinhamento correto */
+    gap: 20px;
+    margin-bottom: 30px;
+    position: relative;
+}
+
+.timelineItem.locked .labCard {
+    opacity: 0.7;
+    border-color: transparent;
+    background-color: var(--bg-page);
+    border: 1px dashed var(--border-subtle);
+}
+
+.timelineIcon {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    min-width: 40px;
+    margin-top: 32px; /* Ajuste perfeito */
+}
+
+.currentIcon {
+    color: var(--primary);
+    background-color: var(--bg-page);
+    z-index: 2;
+}
+
+.completedIcon {
+    color: var(--success);
+    background-color: var(--bg-page);
+    z-index: 2;
+}
+
+.lockedIcon {
+    color: var(--text-secondary);
+    opacity: 0.5;
+    background-color: var(--bg-page);
+    z-index: 2;
+}
+
+.line {
+    width: 2px;
+    background-color: var(--border-subtle);
+    flex-grow: 1;
+    margin-top: 10px;
+    margin-bottom: -20px;
+    /* Connect to next item */
+}
+
+.timelineContent {
+    flex-grow: 1;
+}
+
+.labCard {
+    background-color: var(--bg-card);
+    border: 1px solid var(--border-subtle);
+    border-radius: var(--radius);
+    padding: 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    transition: all 0.2s ease;
+}
+
+.labCard:hover {
+    border-color: var(--primary);
+}
+
+.labCard h3 {
+    margin: 0;
+    color: var(--text-primary);
+    font-size: 1.2rem;
+}
+
+.labMeta {
+    margin-top: 5px;
+}
+
+.labType {
+    background-color: var(--bg-input);
+    color: var(--text-secondary);
+    padding: 4px 8px;
+    border-radius: 4px;
+    font-size: 0.8rem;
+    text-transform: uppercase;
+    font-family: 'JetBrains Mono', monospace;
+}
+
+.startLink {
+    color: var(--primary);
+    font-weight: 600;
+    text-decoration: none;
+}
+
+.startLink:hover {
+    text-decoration: underline;
+}
+
+.lockedText {
+    color: var(--text-secondary);
+    font-size: 0.9rem;
+    display: flex;
+    align-items: center;
+    gap: 5px;
+}
+
+.loading,
+.error,
+.emptyState {
+    text-align: center;
+    padding: 40px;
+    color: var(--text-secondary);
+}
