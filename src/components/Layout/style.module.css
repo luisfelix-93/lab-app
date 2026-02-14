@@ -76,15 +76,6 @@
     .logoText {
         display: inline;
     }
-
-    .profileText {
-        display: inline;
-    }
-}
-
-.profileText {
-    display: none;
-    white-space: nowrap;
 }
 
 .navLink {

@@ -32,7 +32,7 @@ export default function About() {
 
                 <div className={styles.links}>
                     <a
-                        href="https://github.com/luisfelix-93/lab-devops"
+                        href="https://github.com/luisfelix-93/support-io-labs"
                         target="_blank"
                         rel="noopener noreferrer"
                         className={`${styles.linkButton} ${styles.githubButton}`}
@@ -41,7 +41,7 @@ export default function About() {
                         GitHub
                     </a>
                     <a
-                        href="mailto:contato@support.io"
+                        href="luis.felix.filho@hotmail.com"
                         className={`${styles.linkButton} ${styles.contactButton}`}
                     >
                         <Mail size={20} />

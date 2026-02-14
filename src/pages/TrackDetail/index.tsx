@@ -49,7 +49,7 @@ export default function TrackDetail() {
     // Helper to check completion (robust)
     const isCompleted = (labId: string) => {
         const status = labStatuses[labId];
-        return status === 'complete' || status === 'completed' as any;
+        return status === 'completed' as any;
     };
 
     // Determine the next lab to play

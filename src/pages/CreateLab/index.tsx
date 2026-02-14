@@ -52,6 +52,7 @@ export default function CreateLab() {
             case 'linux': return 'shell';
             case 'docker': return 'dockerfile';
             case 'kubernetes': return 'shell';
+            case 'github-actions': return 'yaml';
             default: return 'plaintext';
         }
     };
@@ -88,6 +89,7 @@ export default function CreateLab() {
                             <option value="linux">Linux (Shell)</option>
                             <option value="docker">Docker</option>
                             <option value="kubernetes">Kubernetes</option>
+                            <option value="github-actions">Github Actions</option>
                         </select>
                     </div>
 

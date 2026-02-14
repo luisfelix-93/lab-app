@@ -11,12 +11,12 @@ export default defineConfig({
       // Redireciona todas as chamadas HTTP que começam com /api
       // para o seu backend Go.
       '/api': {
-        target: 'http://localhost:8080', // O seu backend Go
+        target: 'http://localhost:8081', // O seu backend Go
         changeOrigin: true,
       },
       // Redireciona especificamente as chamadas WebSocket
       '/api/v1/labs': {
-        target: 'ws://localhost:8080', // O WebSocket do Go
+        target: 'ws://localhost:8081', // O WebSocket do Go
         ws: true,
       },
     },

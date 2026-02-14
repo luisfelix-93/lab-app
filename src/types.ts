@@ -1,4 +1,4 @@
-export type LabType = 'terraform' | 'ansible' | 'linux' | 'docker' | 'kubernetes';
+export type LabType = 'terraform' | 'ansible' | 'linux' | 'docker' | 'kubernetes' | 'github-actions';
 export type LabStatus = 'in_progress' | 'completed';
 
 export interface Lab {

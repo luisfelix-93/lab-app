@@ -71,7 +71,6 @@ export default function Layout() {
                         title="Profile"
                     >
                         <User size={20} />
-                        <span className={styles.profileText}>User Profile</span>
                     </NavLink>
                 </div>
             </header>
