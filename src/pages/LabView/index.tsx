@@ -92,9 +92,7 @@ function LabView() {
                 } else if (msg.type === 'complete') {
                     setLogs((prev) => [...prev, newLogEntry(`--- ${msg.payload} ---`)]);
                     setIsExecuting(false);
-                    if (lastAction === 'validate') {
-                        setShowSuccessModal(true); // Trigger Success Modal only on validation
-                    }
+                    setShowSuccessModal(true);
                 }
             } catch (error) {
                 console.error("Failed to parse WebSocket message:", error);
@@ -128,17 +126,7 @@ function LabView() {
         }
     };
 
-    const handleValidate = () => {
-        if (readyState === ReadyState.OPEN) {
-            setLogs([]);
-            setIsExecuting(true);
-            setLastAction('validate');
-            const message: ClientMessage = { action: 'validate' };
-            sendMessage(JSON.stringify(message));
-        } else {
-            setLogs((prev) => [...prev, { id: Date.now(), text: 'A aguardar ligação ao servidor...' }]);
-        }
-    };
+
 
     const handleNextLab = () => {
         setShowSuccessModal(false);
@@ -198,9 +186,7 @@ function LabView() {
                         <button onClick={handleExecute} disabled={isExecuting || readyState !== ReadyState.OPEN} className="button-primary" style={{ marginRight: '10px' }}>
                             {isExecuting && lastAction === 'execute' ? <span className="spinner" /> : 'Executar'}
                         </button>
-                        <button onClick={handleValidate} disabled={isExecuting || readyState !== ReadyState.OPEN} className="button-primary" style={{ marginLeft: '10px' }}>
-                            {isExecuting && lastAction === 'validate' ? <span className="spinner" /> : 'Validar'}
-                        </button>
+
                     </div>
                 </div>
             </div>
@@ -243,7 +229,7 @@ function LabView() {
                         </Panel>
                         <PanelResizeHandle style={{ height: '4px', background: 'var(--border-subtle)' }} />
                         <Panel minSize={20} defaultSize={40}>
-                            <div style={{ height: "100%", background: "var(--color-navy-deep)", overflow: "hidden" }}>
+                            <div style={{ height: "100%", background: "var(--color-navy-deep)", overflow: "auto" }}>
                                 <Terminal logs={logs} />
                             </div>
                         </Panel>

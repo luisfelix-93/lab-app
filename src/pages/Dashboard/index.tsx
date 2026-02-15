@@ -3,7 +3,6 @@ import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { Loader2, PlayCircle, Sparkles } from 'lucide-react';
 import Card from '../../components/Card';
-import styles from './style.module.css';
 import { api } from '../../services/api';
 import type { Track, Lab } from '../../types';
 
@@ -70,7 +69,7 @@ export default function Dashboard() {
                         ...detail.lab,
                         updated_at: new Date(detail.workspace.updated_at).toLocaleDateString()
                     }));
-                
+
                 setInProgressLabs(inProgress);
 
                 // Filter New Labs
@@ -95,88 +94,111 @@ export default function Dashboard() {
 
     if (isLoading) {
         return (
-            <div className={styles.container} style={{ display: 'flex', justifyContent: 'center', alignItems: 'center', height: '50vh' }}>
-                <Loader2 className="spinner" size={48} color="var(--primary)" />
+            <div className="flex items-center justify-center min-h-[50vh]">
+                <Loader2 className="animate-spin text-primary" size={48} />
             </div>
         );
     }
 
     return (
-        <div className={styles.container}>
-            <h1 className={styles.title}>Dashboard</h1>
-            <div className={styles.grid}>
-                <Card>
-                    <h3 className={styles.cardTitle}>Continue de Onde Parou</h3>
+        <div className="p-6 md:p-10 max-w-7xl mx-auto">
+            <h1 className="text-3xl font-bold text-text-primary mb-8 tracking-tight">Dashboard</h1>
+
+            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                {/* Continue Watching Card */}
+                <Card className="flex flex-col h-full">
+                    <div className="flex items-center gap-2 mb-4">
+                        <PlayCircle className="text-primary" size={24} />
+                        <h3 className="text-xl font-semibold text-text-primary">Continue de Onde Parou</h3>
+                    </div>
+
                     {inProgressLabs.length === 0 ? (
-                        <p className={styles.text}>Nenhum laboratório em andamento.</p>
+                        <div className="flex-1 flex items-center justify-center p-8 bg-black/20 rounded-lg border border-border-subtle border-dashed">
+                            <p className="text-text-secondary text-sm">Nenhum laboratório em andamento.</p>
+                        </div>
                     ) : (
-                        <ul className={styles.labList}>
+                        <div className="flex flex-col gap-3 flex-1">
                             {inProgressLabs.map(lab => (
-                                <li key={lab.id} className={styles.labItem} style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
-                                    <div>
-                                        <div style={{ fontWeight: 500, color: 'var(--text-primary)' }}>{lab.title}</div>
-                                        <div style={{ fontSize: '0.8rem' }}>Atualizado em {lab.updated_at}</div>
+                                <div key={lab.id} className="flex items-center justify-between p-3 rounded-lg bg-input/50 hover:bg-input transition-colors border border-border-subtle group">
+                                    <div className="flex flex-col gap-1">
+                                        <span className="font-medium text-text-primary text-sm group-hover:text-primary transition-colors">{lab.title}</span>
+                                        <span className="text-xs text-text-secondary">Atualizado em {lab.updated_at}</span>
                                     </div>
-                                    <Link to={`/ labs / ${ lab.id } `}>
-                                        <button className="button-primary" style={{ padding: '0.5rem 1rem', fontSize: '0.9rem', display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
-                                            <PlayCircle size={16} />
+                                    <Link to={`/labs/${lab.id}`}>
+                                        <button className="flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium text-white bg-primary hover:bg-primary-dark rounded transition-colors">
                                             Retomar
+                                            <PlayCircle size={12} />
                                         </button>
                                     </Link>
-                                </li>
+                                </div>
                             ))}
-                        </ul>
-                    )}
-                </Card>
-                
-                <Card>
-                    <h3 className={styles.cardTitle}>Progresso das Trilhas</h3>
-                    {tracksProgress.length === 0 ? (
-                         <p className={styles.text}>Nenhuma trilha encontrada.</p>
-                    ) : (
-                        <ul className={styles.trackList}>
-                            {tracksProgress.map(track => (
-                                <li key={track.id} className={styles.trackItem}>
-                                    <div className={styles.trackHeader}>
-                                        <span>{track.title}</span>
-                                        <span className={styles.trackPercentage}>{track.progress}%</span>
-                                    </div>
-                                    <div className={styles.progressBar}>
-                                        <div 
-                                            className={styles.progressFill} 
-                                            style={{ width: `${ track.progress }% ` }}
-                                        ></div>
-                                    </div>
-                                    <div style={{ fontSize: '0.8rem', color: 'var(--text-secondary)' }}>
-                                        {track.completedLabs} de {track.totalLabs} labs concluídos
-                                    </div>
-                                </li>
-                            ))}
-                        </ul>
+                        </div>
                     )}
                 </Card>
 
-                <Card>
-                    <h3 className={styles.cardTitle}>Descubra Novos Laboratórios</h3>
-                    {newLabs.length === 0 ? (
-                        <p className={styles.text}>Nenhum laboratório encontrado.</p>
+                {/* Track Progress Card */}
+                <Card className="flex flex-col h-full">
+                    <div className="flex items-center gap-2 mb-4">
+                        <div className="text-accent">
+                            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M12 20h9" /><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z" /></svg>
+                        </div>
+                        <h3 className="text-xl font-semibold text-text-primary">Progresso das Trilhas</h3>
+                    </div>
+
+                    {tracksProgress.length === 0 ? (
+                        <div className="flex-1 flex items-center justify-center p-8 bg-black/20 rounded-lg border border-border-subtle border-dashed">
+                            <p className="text-text-secondary text-sm">Nenhuma trilha iniciada.</p>
+                        </div>
                     ) : (
-                        <ul className={styles.labList}>
-                            {newLabs.map(lab => (
-                                <li key={lab.id} className={styles.labItem} style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
-                                    <div>
-                                        <div style={{ fontWeight: 500, color: 'var(--text-primary)' }}>{lab.title}</div>
-                                        <div style={{ fontSize: '0.8rem' }}>Adicionado em {lab.created_at_formatted}</div>
+                        <div className="flex flex-col gap-4 flex-1">
+                            {tracksProgress.map(track => (
+                                <div key={track.id} className="flex flex-col gap-2">
+                                    <div className="flex justify-between items-center text-sm">
+                                        <span className="font-medium text-text-primary">{track.title}</span>
+                                        <span className="font-mono text-xs text-accent">{track.progress}%</span>
                                     </div>
-                                    <Link to={`/labs/${ lab.id } `}>
-                                        <button className="button-secondary" style={{ padding: '0.4rem 0.8rem', fontSize: '0.8rem', display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
-                                            <Sparkles size={14} />
+                                    <div className="h-2 w-full bg-black/30 rounded-full overflow-hidden">
+                                        <div
+                                            className="h-full bg-gradient-to-r from-primary to-accent transition-all duration-500 ease-out"
+                                            style={{ width: `${track.progress}%` }}
+                                        />
+                                    </div>
+                                    <div className="text-xs text-text-secondary text-right">
+                                        {track.completedLabs} de {track.totalLabs} labs concluídos
+                                    </div>
+                                </div>
+                            ))}
+                        </div>
+                    )}
+                </Card>
+
+                {/* New Labs Card */}
+                <Card className="flex flex-col h-full">
+                    <div className="flex items-center gap-2 mb-4">
+                        <Sparkles className="text-yellow-400" size={24} />
+                        <h3 className="text-xl font-semibold text-text-primary">Novidades</h3>
+                    </div>
+
+                    {newLabs.length === 0 ? (
+                        <div className="flex-1 flex items-center justify-center p-8 bg-black/20 rounded-lg border border-border-subtle border-dashed">
+                            <p className="text-text-secondary text-sm">Nenhum laboratório novo.</p>
+                        </div>
+                    ) : (
+                        <div className="flex flex-col gap-3 flex-1">
+                            {newLabs.map(lab => (
+                                <div key={lab.id} className="flex items-center justify-between p-3 rounded-lg bg-input/50 border border-border-subtle hover:border-primary/30 transition-colors">
+                                    <div className="flex flex-col gap-1">
+                                        <span className="font-medium text-text-primary text-sm line-clamp-1" title={lab.title}>{lab.title}</span>
+                                        <span className="text-xs text-text-secondary">Adicionado em {lab.created_at_formatted}</span>
+                                    </div>
+                                    <Link to={`/labs/${lab.id}`}>
+                                        <button className="flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium text-text-primary hover:text-white bg-white/5 hover:bg-white/10 border border-white/10 rounded transition-colors">
                                             Ver
                                         </button>
                                     </Link>
-                                </li>
+                                </div>
                             ))}
-                        </ul>
+                        </div>
                     )}
                 </Card>
             </div>

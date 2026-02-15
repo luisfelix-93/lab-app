@@ -1,4 +1,4 @@
-import React, { useState, useMemo, useEffect } from 'react';
+import { useState, useMemo, useEffect } from 'react';
 import { NavLink } from 'react-router-dom'; // Import NavLink
 import Card from '../../components/Card';
 import type { Lab } from '../../types';

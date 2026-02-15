@@ -24,8 +24,9 @@ dist-ssr
 *.sw?
 
 TODO.md
-README.md
 *_spec.txt
 *_specs.md
 project_requirements.md
 UI_UX_requirements.md
+.agent/
+*specs.md

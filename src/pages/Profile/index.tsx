@@ -4,7 +4,7 @@ import { PlusSquare, LayoutDashboard, History, Award, Settings, Loader2 } from '
 import Card from '../../components/Card';
 import styles from './style.module.css';
 import { api } from '../../services/api';
-import type { Track, Lab, LabDetailsResponse } from '../../types';
+import type { Lab, LabDetailsResponse } from '../../types';
 
 interface CompletedLab extends Lab {
     completed_at?: string; // We might not have this yet, but we can use updated_at from workspace
