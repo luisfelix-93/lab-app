@@ -1,13 +1,13 @@
 import React from 'react';
-import styles from './style.module.css';
 
 interface CardProps {
     children: React.ReactNode;
+    className?: string;
 }
 
-export default function Card({ children }: CardProps) {
+export default function Card({ children, className = '' }: CardProps) {
     return (
-        <div className={styles.card}>
+        <div className={`bg-card rounded-lg p-5 transition-all duration-300 hover:-translate-y-1 hover:shadow-lg border border-border-subtle ${className}`}>
             {children}
         </div>
     );

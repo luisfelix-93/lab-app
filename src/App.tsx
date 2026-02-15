@@ -18,42 +18,46 @@ import Documentation from './pages/Documentation';
 import Tutorial from './pages/Tutorial';
 import About from './pages/About';
 
+import { ToastProvider } from './components/Toast';
+
 function App() {
   return (
     // O BrowserRouter "ativa" o roteamento para toda a aplicação
     <BrowserRouter>
-      {/* O Routes é o container para todas as nossas rotas */}
-      <Routes>
-        <Route path="/" element={<HomePage />} />
-        <Route element={<Layout />}>
-          {/* ROTA PRINCIPAL:
+      <ToastProvider>
+        {/* O Routes é o container para todas as nossas rotas */}
+        <Routes>
+          <Route path="/" element={<HomePage />} />
+          <Route element={<Layout />}>
+            {/* ROTA PRINCIPAL:
             Quando a URL for /labs/QUALQUER-COISA, 
             ele renderiza o LabView.
           */}
-          <Route path="/dashboard" element={<Dashboard />} />
+            <Route path="/dashboard" element={<Dashboard />} />
 
-          <Route path="/labs" element={<Labs />} />
-          <Route path="/labs/:labID" element={<LabView />} />
+            <Route path="/labs" element={<Labs />} />
+            <Route path="/labs/:labID" element={<LabView />} />
 
-          <Route path="/tracks" element={<Tracks />} />
-          <Route path="/tracks/:id" element={<TrackDetail />} />
+            <Route path="/tracks" element={<Tracks />} />
+            <Route path="/tracks/:id" element={<TrackDetail />} />
 
-          <Route path="/admin/tracks" element={<AdminTracks />} />
-          <Route path="/admin/create-track" element={<CreateTrack />} />
-          <Route path="/admin/tracks/:id/edit" element={<EditTrack />} />
+            <Route path="/admin/tracks" element={<AdminTracks />} />
+            <Route path="/admin/create-track" element={<CreateTrack />} />
+            <Route path="/admin/tracks/:id/edit" element={<EditTrack />} />
 
-          <Route path="/profile" element={<Profile />} />
+            <Route path="/profile" element={<Profile />} />
 
-          <Route path="/create-lab" element={<CreateLab />} />
-          <Route path="/admin/labs/:id/edit" element={<EditLab />} />
+            <Route path="/create-lab" element={<CreateLab />} />
+            <Route path="/admin/labs/:id/edit" element={<EditLab />} />
 
-          <Route path="/docs" element={<Documentation />} />
-          <Route path="/tutorial" element={<Tutorial />} />
-          <Route path="/about" element={<About />} />
+            <Route path="/docs" element={<Documentation />} />
+            <Route path="/tutorial" element={<Tutorial />} />
+            <Route path="/about" element={<About />} />
 
-        </Route>
+          </Route>
 
-      </Routes>
+        </Routes>
+      </ToastProvider>
     </BrowserRouter>
   );
 }
